@@ -493,11 +493,13 @@ class JurinetUtils {
       if (previousVersion._version) {
         normalizedDecision._version = previousVersion._version;
       }
-      if (previousVersion.labelStatus && keepPreviousPseudoContent) {
-        normalizedDecision.labelStatus = previousVersion.labelStatus;
-      }
-      if (previousVersion.labelTreatments && keepPreviousPseudoContent) {
-        normalizedDecision.labelTreatments = previousVersion.labelTreatments;
+      if (keepPreviousPseudoContent) {
+        if (previousVersion.labelTreatments) {
+          normalizedDecision.labelTreatments = previousVersion.labelTreatments;
+        }
+        normalizedDecision.labelStatus = 'done';
+      } else {
+        normalizedDecision.labelStatus = 'toBeTreated';
       }
     }
 

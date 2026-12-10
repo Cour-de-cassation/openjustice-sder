@@ -820,11 +820,13 @@ async function syncJurinet() {
               normDec.pseudoText = undefined;
               normDec.pseudoStatus = 0;
               normDec.labelStatus = 'toBeTreated';
-              normDec.labelTreatments = [];
-              await jurinetSource.markAsImported(row._id);
+              normDec.labelTreatments = [];              
+            } else {
+              normDec.labelStatus = 'done';
             }
             updateCount++;
             await sendToJurinorm('CC', normDec);
+            await jurinetSource.markAsImported(row._id);
 
             CustomLog.info({
               operations: ['other', 'SyncJurinetNormalize'],
@@ -1208,16 +1210,17 @@ async function syncJurica() {
                   sourceName: 'jurica',
                 },
               });
-              await juricaSource.markAsImported(row._id);
             } else if (reprocessUpdated === true) {
               normDec.pseudoText = undefined;
               normDec.pseudoStatus = 0;
               normDec.labelStatus = 'toBeTreated';
               normDec.labelTreatments = [];
-              await juricaSource.markAsImported(row._id);
+            } else {
+              normDec.labelStatus = 'done';
             }
             updateCount++;
             await sendToJurinorm('CA', normDec);
+            await juricaSource.markAsImported(row._id);
 
             CustomLog.info({
               operations: ['other', 'SyncJuricaNormalize'],
