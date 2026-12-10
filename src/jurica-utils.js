@@ -1182,9 +1182,6 @@ class JuricaUtils {
       if (previousVersion._version) {
         normalizedDecision._version = previousVersion._version;
       }
-      if (previousVersion.labelStatus && keepPreviousPseudoContent) {
-        normalizedDecision.labelStatus = previousVersion.labelStatus;
-      }
       if (previousVersion.labelTreatments && keepPreviousPseudoContent) {
         normalizedDecision.labelTreatments = previousVersion.labelTreatments;
       }
