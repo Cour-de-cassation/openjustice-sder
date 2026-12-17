@@ -27,6 +27,10 @@ if (process.env.SKIP_JOBS === 'false' || process.env.SKIP_JOBS === false) {
         name: 'getSderId',
         interval: 'every 61 minutes after 3:00pm and before 11:00pm',
       },
+      {
+        name: 'checkCA',
+        interval: 'every 19 minutes after 6:00am and before 8:00pm',
+      },
     ],
   });
 
